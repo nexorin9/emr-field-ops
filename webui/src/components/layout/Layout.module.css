@@ -1,0 +1,371 @@
+/* Layout 三件套（Sidebar + ThemeToggle + LanguageSwitch）共享样式。
+   不引入 Tailwind / shadcn-ui / lucide-react，使用原生 CSS + CSS Modules。
+   配色与 Terminal / FileCard / EnvironmentCheck 一致（院内白底灰边 + 4 色徽章）。 */
+
+/* ============================================================
+   Sidebar 容器
+   ============================================================ */
+
+.sidebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  padding: 0 16px;
+  border-bottom: 1px solid #d0d7de;
+  background: #ffffff;
+  color: #1f2328;
+  font-family: system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 14px;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.sidebarLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 0 0 auto;
+}
+
+.sidebarCenter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sidebarRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+/* ============================================================
+   Logo
+   ============================================================ */
+
+.logoLink {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #1f2328;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.logoLink:hover {
+  color: #0969da;
+}
+
+.logoIcon {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  line-height: 24px;
+  text-align: center;
+  border-radius: 6px;
+  background: #0969da;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.logoText {
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+.versionBadge {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 12px;
+  border-radius: 999px;
+  background: #f6f8fa;
+  color: #57606a;
+  border: 1px solid #d0d7de;
+}
+
+/* ============================================================
+   免责声明按钮
+   ============================================================ */
+
+.disclaimer {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border: 1px solid #c2410c33;
+  border-radius: 999px;
+  background: #fff5e6;
+  color: #c2410c;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.disclaimer:hover {
+  background: #ffe7c2;
+}
+
+.disclaimerIcon {
+  font-size: 14px;
+}
+
+.disclaimerText {
+  white-space: nowrap;
+}
+
+/* ============================================================
+   状态徽章（与 Terminal / EnvironmentCheck 配色对齐）
+   ============================================================ */
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid #d0d7de;
+  background: #f6f8fa;
+  color: #57606a;
+  min-width: 80px;
+  justify-content: center;
+}
+
+.statusDot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #57606a;
+}
+
+.statusDotRunning {
+  background: #137333;
+  animation: pulseDot 1.4s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.statusBadgeIdle {
+  border-color: #d0d7de;
+  background: #f6f8fa;
+  color: #57606a;
+}
+
+.statusBadgeRunning {
+  border-color: #13733333;
+  background: #ddf4e2;
+  color: #137333;
+}
+
+.statusBadgeStopping {
+  border-color: #c2410c33;
+  background: #fff5e6;
+  color: #c2410c;
+}
+
+.statusBadgeDone {
+  border-color: #0969da33;
+  background: #ddf4ff;
+  color: #0969da;
+}
+
+.statusBadgeWarn {
+  border-color: #c2410c33;
+  background: #fff5e6;
+  color: #c2410c;
+}
+
+.statusBadgeMuted {
+  border-color: #d0d7de;
+  background: #f6f8fa;
+  color: #6e7781;
+}
+
+.statusBadgeError {
+  border-color: #a8071a33;
+  background: #ffebe9;
+  color: #a8071a;
+}
+
+/* ============================================================
+   ThemeToggle
+   ============================================================ */
+
+.themeToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  background: #ffffff;
+  cursor: pointer;
+  font-size: 12px;
+  color: #1f2328;
+}
+
+.themeToggle:hover {
+  border-color: #0969da;
+}
+
+.themeIcon {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.themeSelect {
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  outline: none;
+  padding: 0 2px;
+}
+
+/* ============================================================
+   LanguageSwitch
+   ============================================================ */
+
+.langSwitch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  background: #ffffff;
+  cursor: pointer;
+  font-size: 12px;
+  color: #1f2328;
+}
+
+.langSwitch:hover {
+  border-color: #0969da;
+}
+
+.langIcon {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.langSelect {
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  outline: none;
+  padding: 0 2px;
+}
+
+/* ============================================================
+   深色主题（由 [data-theme="dark"] 触发）
+   ============================================================ */
+
+:root[data-theme='dark'] .sidebar {
+  background: #161b22;
+  border-bottom-color: #30363d;
+  color: #e6edf3;
+}
+
+:root[data-theme='dark'] .logoLink {
+  color: #e6edf3;
+}
+
+:root[data-theme='dark'] .logoLink:hover {
+  color: #58a6ff;
+}
+
+:root[data-theme='dark'] .versionBadge {
+  background: #21262d;
+  color: #8b949e;
+  border-color: #30363d;
+}
+
+:root[data-theme='dark'] .disclaimer {
+  background: #3a1f0a;
+  border-color: #c2410c66;
+  color: #ffb16c;
+}
+
+:root[data-theme='dark'] .disclaimer:hover {
+  background: #4d2911;
+}
+
+:root[data-theme='dark'] .statusBadge {
+  background: #21262d;
+  color: #8b949e;
+  border-color: #30363d;
+}
+
+:root[data-theme='dark'] .statusBadgeIdle,
+:root[data-theme='dark'] .statusBadgeMuted {
+  background: #21262d;
+  color: #8b949e;
+  border-color: #30363d;
+}
+
+:root[data-theme='dark'] .statusBadgeRunning {
+  background: #10331c;
+  color: #56d364;
+  border-color: #13733366;
+}
+
+:root[data-theme='dark'] .statusBadgeStopping,
+:root[data-theme='dark'] .statusBadgeWarn {
+  background: #3a1f0a;
+  color: #ffb16c;
+  border-color: #c2410c66;
+}
+
+:root[data-theme='dark'] .statusBadgeDone {
+  background: #0c2d6b;
+  color: #79c0ff;
+  border-color: #0969da66;
+}
+
+:root[data-theme='dark'] .statusBadgeError {
+  background: #3a0e10;
+  color: #ff7b72;
+  border-color: #a8071a66;
+}
+
+:root[data-theme='dark'] .themeToggle,
+:root[data-theme='dark'] .langSwitch {
+  background: #21262d;
+  color: #e6edf3;
+  border-color: #30363d;
+}
+
+:root[data-theme='dark'] .themeToggle:hover,
+:root[data-theme='dark'] .langSwitch:hover {
+  border-color: #58a6ff;
+}
+
+/* ============================================================
+   响应式（窄屏折叠免责声明详情文本）
+   ============================================================ */
+
+@media (max-width: 720px) {
+  .disclaimerText {
+    display: none;
+  }
+  .versionBadge {
+    display: none;
+  }
+  .logoText {
+    display: none;
+  }
+}

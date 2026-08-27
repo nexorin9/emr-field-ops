@@ -1,0 +1,13 @@
+{
+  "case_id": "DA20260000003",
+  "order_time": "2026-08-03T09:00:00",
+  "order_items": [
+    {
+      "code": "Z00.00",
+      "name": "<EXAMPLE_ITEM_3>"
+    }
+  ],
+  "order_signature_status": "signed",
+  "doctor_id": "D100245",
+  "order_id": "O2026000003"
+}

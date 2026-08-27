@@ -1,0 +1,254 @@
+/* 巡检配置面板样式：不引入重型 UI 库，原生 CSS Modules。
+   配色贴近医院信息系统（中性灰底 + 蓝色强调），便于科务会低头一眼可读。 */
+
+.panel {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px 24px 32px;
+  background: #fafbfc;
+  border: 1px solid #e2e6ec;
+  border-radius: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #1f2933;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.header h2 {
+  font-size: 18px;
+  margin: 0;
+  font-weight: 600;
+}
+
+.runningBadge {
+  font-size: 12px;
+  padding: 4px 10px;
+  background: #e6f4ea;
+  color: #137333;
+  border: 1px solid #bcdfc7;
+  border-radius: 999px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.section {
+  margin: 16px 0;
+}
+
+.sectionTitle {
+  font-size: 13px;
+  color: #46586b;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.fieldLabel {
+  display: block;
+  font-size: 13px;
+  color: #46586b;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.twoColumn {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.subsystemGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.subsystemCard {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid #d2d8e0;
+  border-radius: 6px;
+  background: #ffffff;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.subsystemCard input[type="checkbox"] {
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.subsystemCardChecked {
+  border-color: #2563eb;
+  background: #eaf1ff;
+}
+
+.subsystemLabel {
+  font-size: 14px;
+  font-weight: 600;
+  color: #102a43;
+}
+
+.subsystemHint {
+  font-size: 11px;
+  color: #627d98;
+}
+
+.select,
+.input,
+.textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #cbd2da;
+  border-radius: 4px;
+  background: #fff;
+  font-size: 13px;
+  font-family: inherit;
+  color: #1f2933;
+  box-sizing: border-box;
+}
+
+.select:disabled,
+.input:disabled,
+.textarea:disabled {
+  background: #f4f5f7;
+  color: #98a2b3;
+  cursor: not-allowed;
+}
+
+.textarea {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  min-height: 80px;
+  resize: vertical;
+}
+
+.idSummary {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 12px;
+  margin-top: 6px;
+  color: #46586b;
+}
+
+.idSummaryOk {
+  color: #0f7a3a;
+  font-weight: 600;
+}
+
+.idSummaryBad {
+  color: #c2410c;
+  font-weight: 600;
+}
+
+.idSummaryType {
+  color: #1e40af;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.idTokenList {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.idTokenOk,
+.idTokenBad {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  border: 1px solid transparent;
+}
+
+.idTokenOk {
+  background: #e6f4ea;
+  border-color: #bcdfc7;
+  color: #137333;
+}
+
+.idTokenBad {
+  background: #fff4e5;
+  border-color: #f3c79b;
+  color: #c2410c;
+}
+
+.idTokenType {
+  font-size: 10px;
+  color: inherit;
+  opacity: 0.7;
+}
+
+.idTokenValue {
+  font-weight: 600;
+}
+
+.errorBox {
+  margin: 12px 0;
+  padding: 10px 12px;
+  border-radius: 4px;
+  background: #fff1f0;
+  border: 1px solid #ffa39e;
+  color: #a8071a;
+  font-size: 13px;
+}
+
+.footer {
+  margin-top: 20px;
+  display: flex;
+  gap: 12px;
+}
+
+.btn {
+  flex: 1;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s, opacity 0.15s;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.btnStart {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #1d4ed8;
+}
+
+.btnStart:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.btnStop {
+  background: #c2410c;
+  color: #ffffff;
+  border-color: #9a3412;
+}
+
+.btnStop:hover:not(:disabled) {
+  background: #9a3412;
+}
+
+@media (max-width: 720px) {
+  .twoColumn {
+    grid-template-columns: 1fr;
+  }
+}

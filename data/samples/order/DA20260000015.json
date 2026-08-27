@@ -1,0 +1,13 @@
+{
+  "case_id": "DA20260000015",
+  "order_time": "2026-08-02T09:00:00",
+  "order_items": [
+    {
+      "code": "I10.05",
+      "name": "高血压"
+    }
+  ],
+  "order_signature_status": "signed",
+  "doctor_id": "D100245",
+  "order_id": "O2026000015"
+}

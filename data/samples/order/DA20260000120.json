@@ -1,0 +1,17 @@
+{
+  "case_id": "DA20260000120",
+  "order_time": "2026-08-02T09:00:00",
+  "order_items": [
+    {
+      "code": "Z00.00",
+      "name": "体检"
+    },
+    {
+      "code": "J11.01",
+      "name": "流感"
+    }
+  ],
+  "order_signature_status": "signed",
+  "doctor_id": "D100245",
+  "order_id": "O2026000020"
+}

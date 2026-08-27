@@ -1,0 +1,161 @@
+/* DataExplorer：tabs + cards 容器 */
+
+.page {
+  padding: 20px 24px;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #ffffff;
+  min-height: 100vh;
+  color: #1f2328;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+  color: #1f2328;
+}
+
+.runIdBadge {
+  padding: 3px 10px;
+  background: #eaeef2;
+  color: #57606a;
+  border-radius: 4px;
+  font-family: 'SFMono-Regular', Consolas, monospace;
+  font-size: 12px;
+}
+
+.totalBadge {
+  padding: 3px 10px;
+  background: #ddf4ff;
+  color: #0969da;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.refreshBtn {
+  padding: 4px 12px;
+  background: transparent;
+  color: #0969da;
+  border: 1px solid #d0d7de;
+  border-radius: 5px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.refreshBtn:hover {
+  background: #ddf4ff;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #d0d7de;
+  padding-bottom: 8px;
+}
+
+.tab {
+  padding: 6px 14px;
+  background: transparent;
+  color: #57606a;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 120ms, color 120ms, border-color 120ms;
+}
+
+.tab:hover {
+  background: #f6f8fa;
+  color: #1f2328;
+}
+
+.tabActive {
+  background: #ddf4ff;
+  color: #0969da;
+  border-color: #54aeff;
+  font-weight: 600;
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cardLoading,
+.cardError {
+  padding: 14px 18px;
+  border-radius: 6px;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.cardLoading {
+  background: #f6f8fa;
+  color: #57606a;
+}
+
+.cardError {
+  background: #ffebe9;
+  color: #82071e;
+  border: 1px solid #ff8182;
+}
+
+.loading {
+  padding: 16px;
+  background: #f6f8fa;
+  border-radius: 6px;
+  color: #57606a;
+  font-size: 13px;
+}
+
+.error {
+  padding: 10px 14px;
+  background: #ffebe9;
+  border: 1px solid #ff8182;
+  color: #82071e;
+  border-radius: 5px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.empty {
+  padding: 60px 24px;
+  text-align: center;
+  color: #57606a;
+}
+
+.empty h1 {
+  font-size: 20px;
+  margin-bottom: 8px;
+  color: #1f2328;
+}
+
+.empty p {
+  font-size: 14px;
+}

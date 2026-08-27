@@ -1,0 +1,12 @@
+{
+  "department": "呼吸内科",
+  "admission_id": "ZY2026000001",
+  "admission_date": "2026-08-01",
+  "discharge_date": "2026-08-16",
+  "discharge_diagnosis_icd10": "Z00.00",
+  "chief_complaint": "<EXAMPLE_CHIEF_COMPLAINT>",
+  "version": "v1.0.0",
+  "signature_status": "signed",
+  "signed_by": "D100245",
+  "case_id": "DA20260000001"
+}

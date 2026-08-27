@@ -1,0 +1,10 @@
+{
+  "case_id": "DA20260000023",
+  "record_time": "2026-08-02T08:00:00",
+  "temperature_value": "38.0",
+  "pulse_value": "15",
+  "breath_value": "30",
+  "nurse_signature_status": "signed",
+  "nurse_id": "D100300",
+  "record_id": "N2026000023"
+}

@@ -1,0 +1,69 @@
+# ----- 敏感 / 凭证 -----
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+secrets/
+
+# ----- 虚拟环境 -----
+venv/
+.venv/
+env/
+ENV/
+
+# ----- Node / 前端构建 -----
+node_modules/
+dist/
+build/
+coverage/
+.next/
+.nuxt/
+.parcel-cache/
+
+# ----- Python 运行时 -----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+
+# ----- 测试 / 类型 / Lint 缓存 -----
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+.coverage.*
+htmlcov/
+.cache/
+
+# ----- 运行时产物（运行期数据，不入仓库） -----
+runs/
+archive/
+logs/
+tmp/
+temp/
+.cache/
+
+# ----- 数据样本 -----
+# data/samples/ 为脱敏样例（占位符姓名/主诉，无真实标识），是 LocalSampleSource
+# 的默认数据源，README 快速开始与 scripts/demo.sh 依赖它，**必须随仓发布**。
+# 仅排除运行期在 data/ 下临时落盘的产物：
+data/tmp/
+data/cache/
+
+# ----- 编辑器 / 系统 -----
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ----- Round 元数据（不进产品仓库） -----
+score.json
+discoveries.md
+
+# ----- 二维码（公众号关注图）必须随仓 -----
+# 注意：qrcode.jpg 不在排除列表中

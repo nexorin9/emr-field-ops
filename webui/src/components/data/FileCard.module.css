@@ -1,0 +1,221 @@
+/* FileCard：单 subsystem 命中清单卡片 + 表格 + 转工单按钮 */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  background: #ffffff;
+  overflow: hidden;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 2px rgba(31, 35, 40, 0.04);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: #f6f8fa;
+  border-bottom: 1px solid #d0d7de;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.subsystemBadge {
+  display: inline-block;
+  padding: 2px 10px;
+  background: #ddf4ff;
+  border: 1px solid #54aeff;
+  color: #0969da;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: 'SFMono-Regular', Consolas, monospace;
+}
+
+.count {
+  color: #57606a;
+  font-size: 12px;
+}
+
+.transferBtn {
+  padding: 4px 12px;
+  background: #1f883d;
+  color: #ffffff;
+  border: 1px solid #1f883d;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 120ms, border-color 120ms;
+}
+
+.transferBtn:hover:not(:disabled) {
+  background: #1a7f37;
+  border-color: #1a7f37;
+}
+
+.transferBtn:disabled {
+  background: #8c959f;
+  border-color: #8c959f;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.createdBadge {
+  padding: 3px 10px;
+  background: #dafbe1;
+  border: 1px solid #1f883d;
+  color: #1a7f37;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: 'SFMono-Regular', Consolas, monospace;
+}
+
+.error {
+  padding: 8px 14px;
+  background: #ffebe9;
+  border-bottom: 1px solid #ff8182;
+  color: #82071e;
+  font-size: 12px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.table thead th {
+  background: #f6f8fa;
+  color: #57606a;
+  font-weight: 600;
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid #d0d7de;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.table tbody tr {
+  border-bottom: 1px solid #eaeef2;
+}
+
+.table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.table tbody tr:hover {
+  background: #f6f8fa;
+}
+
+.table td {
+  padding: 7px 12px;
+  color: #1f2328;
+  vertical-align: top;
+}
+
+.monoCell {
+  font-family: 'SFMono-Regular', Consolas, monospace;
+  font-size: 12px;
+  word-break: break-all;
+}
+
+.diffTag {
+  display: inline-block;
+  padding: 1px 8px;
+  background: #eaeef2;
+  color: #57606a;
+  border-radius: 3px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.severityTag {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.severityInfo {
+  color: #0969da;
+  background: rgba(9, 105, 218, 0.12);
+}
+
+.severityWarning {
+  color: #9a6700;
+  background: rgba(154, 103, 0, 0.15);
+}
+
+.severityError {
+  color: #cf222e;
+  background: rgba(207, 34, 46, 0.12);
+}
+
+.severityCritical {
+  color: #ffffff;
+  background: #cf222e;
+}
+
+.footer {
+  display: flex;
+  justify-content: center;
+  padding: 8px 12px;
+  background: #f6f8fa;
+  border-top: 1px solid #d0d7de;
+}
+
+.expandBtn {
+  padding: 4px 12px;
+  background: transparent;
+  color: #0969da;
+  border: 1px solid #d0d7de;
+  border-radius: 5px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 120ms;
+}
+
+.expandBtn:hover {
+  background: #ddf4ff;
+}
+
+.empty {
+  padding: 16px;
+  color: #8c959f;
+  font-size: 13px;
+  text-align: center;
+}
+
+.caseIdHint {
+  padding: 6px 14px;
+  background: #f6f8fa;
+  border-top: 1px solid #d0d7de;
+  font-size: 12px;
+  color: #57606a;
+}
+
+.caseIdHint code {
+  font-family: 'SFMono-Regular', Consolas, monospace;
+  color: #1f2328;
+  background: rgba(175, 184, 193, 0.2);
+  padding: 1px 6px;
+  border-radius: 3px;
+}

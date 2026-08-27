@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://emr-field-ops.local/schemas/field_aliases.schema.json",
+  "title": "EMR Field Aliases Table",
+  "description": "校验 data/sources/field_aliases.yaml 的字段声明合法性（命名冲突 / 跨子系统引用 / pattern 正则可编译 / 枚举值在白名单内）。供 alias_table_validate CLI 与测试共同引用。",
+  "type": "object",
+  "required": ["version", "fields"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^rs-v\\d+$",
+      "description": "规则集版本号，命名规则 rs-v<整数>"
+    },
+    "fields": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/field_decl" }
+    },
+    "shared_canonicals": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/shared_canonical" }
+    },
+    "i18n_zh": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    }
+  },
+  "$defs": {
+    "field_decl": {
+      "type": "object",
+      "required": [
+        "subsystem", "field", "canonical", "aliases",
+        "severity", "diff_type", "rule_id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "subsystem": {
+          "type": "string",
+          "enum": ["case_header", "consent", "order", "nursing"],
+          "description": "子系统目录名（与 LocalSampleSource _SUBSYSTEM_DIR 一致）"
+        },
+        "field": {
+          "type": "string",
+          "minLength": 1,
+          "description": "原始字段名（EMR / 字典里的键）"
+        },
+        "canonical": {
+          "type": "string",
+          "minLength": 1,
+          "description": "归一化名称（跨子系统共享口径）"
+        },
+        "aliases": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true,
+          "description": "同义写法；命中事件字段命中此列表任一项即视为口径一致"
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["high", "mid", "low"]
+        },
+        "diff_type": {
+          "type": "string",
+          "enum": ["缺项", "口径差", "时间序冲突", "签字缺失", "版本不一致"]
+        },
+        "rule_id": {
+          "type": "string",
+          "pattern": "^(首页|同意书|医嘱|护理)-.+",
+          "description": "全院唯一规则 ID；命名约定 <子系统>-<差异简写>-<字段>"
+        },
+        "pattern": {
+          "type": "string",
+          "description": "字段值正则（可选项；若给则必须能被 re.compile）"
+        },
+        "enum": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1,
+          "description": "字段值枚举（可选项）"
+        }
+      }
+    },
+    "shared_canonical": {
+      "type": "object",
+      "required": ["canonical", "subsystems"],
+      "additionalProperties": false,
+      "properties": {
+        "canonical": { "type": "string", "minLength": 1 },
+        "subsystems": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": ["case_header", "consent", "order", "nursing"]
+          },
+          "description": "共享该 canonical 的子系统列表（至少 2 个）"
+        },
+        "note": { "type": "string" }
+      }
+    }
+  }
+}

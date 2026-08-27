@@ -1,0 +1,12 @@
+{
+  "department": "内分泌科",
+  "admission_id": "ZY2026000005",
+  "admission_date": "2026-08-05",
+  "discharge_date": "2026-08-20",
+  "discharge_diagnosis_icd10": "Z00.00",
+  "chief_complaint": "<EXAMPLE_CHIEF_COMPLAINT>",
+  "version": "v1.0.0",
+  "signature_status": "signed",
+  "signed_by": "D100245",
+  "case_id": "DA20260000005"
+}

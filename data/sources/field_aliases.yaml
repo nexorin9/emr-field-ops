@@ -1,0 +1,265 @@
+# field_aliases.yaml — 字段口径别名表（emr-field-ops）
+#
+# 用途：把 4 个子系统（病案首页 / 知情同意 / 医嘱 / 护理）里"同一业务字段"的不同写法
+#       归到同一个 canonical_name 上；规则引擎用 canonical + rule_id 出命中。
+#       避免每个核对器各写一份字段名硬编码，改一份全院生效。
+#
+# 维护：信息科 + 医务科共同维护；改完跑 alias_table_validate 校验（参见 T32）。
+#       改本表前请读 README §「命令 / API / 配置说明」→ alias_table_validate。
+#
+# 字段约束（与 spec.md §2.2 HitEvent 对齐）：
+#   - subsystem ∈ {case_header, consent, order, nursing}
+#       ↔ CRAWLERS key {emr_case首页, emr_consent, emr_order, emr_nursing}
+#   - diff_type ∈ {缺项, 口径差, 时间序冲突, 签字缺失, 版本不一致}
+#   - severity ∈ {high, mid, low}
+#   - rule_id  全院唯一，命名约定 "<子系统>-<差异类型简写>-<字段>"：
+#         首页-* / 同意书-* / 医嘱-* / 护理-*
+#
+# 关键不变量（测试在 tests/test_alias_table.py 守住）：
+#   (1) 同一 subsystem + field 在表里只能出现一次（防止重复声明）；
+#   (2) 同一 canonical_name 在同一 subsystem 内不能挂多个 field（防止命名冲突）；
+#   (3) 跨子系统共享的 canonical_name 视为"强校验口径"（spec §2 数据血缘），
+#       多个 subsystem 都声明同一 canonical 时所有声明必须一致。
+
+version: "rs-v3"
+
+# -------------------------------------------------------
+# 1) 字段字典（subsystem → field → 口径归一）
+# -------------------------------------------------------
+fields:
+  # ---------- 病案首页（emr_case首页）----------
+  - subsystem: case_header
+    field: discharge_diagnosis_icd10
+    canonical: 出院主诊断ICD10
+    aliases: [discharge_diagnosis_icd10, zdyz_icd10, main_dx_icd10, 主诊ICD10, 出院主诊断ICD10, "出院主诊断ICD-10"]
+    severity: high
+    diff_type: 口径差
+    rule_id: 首页-口径差-出院主诊断ICD10
+    pattern: "^[A-Z]\\d{2}(\\.\\d{1,2})?$"
+
+  - subsystem: case_header
+    field: case_id
+    canonical: 病案号
+    aliases: [case_id, blh, BA, 病案号, patient_no]
+    severity: high
+    diff_type: 缺项
+    rule_id: 首页-缺项-病案号
+    pattern: "^DA\\d{10,14}$"
+
+  - subsystem: case_header
+    field: admission_date
+    canonical: 入院日期
+    aliases: [admission_date, rydat, enter_date, 入院日期, ryrq]
+    severity: high
+    diff_type: 缺项
+    rule_id: 首页-缺项-入院日期
+    pattern: "^\\d{4}-\\d{2}-\\d{2}$"
+
+  - subsystem: case_header
+    field: discharge_date
+    canonical: 出院日期
+    aliases: [discharge_date, cydat, leave_date, 出院日期, cyrq]
+    severity: high
+    diff_type: 时间序冲突
+    rule_id: 首页-时间序-出院日期
+    pattern: "^\\d{4}-\\d{2}-\\d{2}$"
+
+  - subsystem: case_header
+    field: version
+    canonical: 病案首页版本
+    aliases: [version, page_version, 首页版本, ba_version, 病案首页版本]
+    severity: mid
+    diff_type: 版本不一致
+    rule_id: 首页-版本不一致-首页版本
+    pattern: "^v\\d+\\.\\d+\\.\\d+$"
+
+  - subsystem: case_header
+    field: chief_complaint
+    canonical: 主诉
+    aliases: [chief_complaint, zs, chief, 主诉]
+    severity: low
+    diff_type: 缺项
+    rule_id: 首页-缺项-主诉
+
+  # ---------- 知情同意书（emr_consent）----------
+  - subsystem: consent
+    field: case_id
+    canonical: 病案号
+    aliases: [case_id, blh, 病案号, BA, patient_no]
+    severity: high
+    diff_type: 缺项
+    rule_id: 同意书-缺项-病案号
+    pattern: "^DA\\d{10,14}$"
+
+  - subsystem: consent
+    field: consent_id
+    canonical: 同意书编号
+    aliases: [consent_id, tysh, consent_no, 同意书编号, tysh_no]
+    severity: high
+    diff_type: 缺项
+    rule_id: 同意书-缺项-同意书编号
+    pattern: "^SQ\\d{6,12}$"
+
+  - subsystem: consent
+    field: signature_status
+    canonical: 签字状态
+    aliases: [signature_status, qz, sign_status, qzqk, 签字状态, 知情同意签字状态]
+    severity: high
+    diff_type: 签字缺失
+    rule_id: 同意书-签字缺失-签字状态
+    enum: [signed, unsigned, missing]
+
+  - subsystem: consent
+    field: signed_at
+    canonical: 知情同意签字时间
+    aliases: [signed_at, qzsj, sign_at, 签字时间, 知情同意签字时间]
+    severity: mid
+    diff_type: 签字缺失
+    rule_id: 同意书-签字缺失-签字时间
+    pattern: "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}"
+
+  - subsystem: consent
+    field: valid_until
+    canonical: 同意书有效期
+    aliases: [valid_until, yxq, expiry_date, 有效期至, yxqz, 同意书有效期]
+    severity: mid
+    diff_type: 签字缺失
+    rule_id: 同意书-签字缺失-签字过期
+    pattern: "^\\d{4}-\\d{2}-\\d{2}$"
+
+  # ---------- 医嘱（emr_order）----------
+  - subsystem: order
+    field: case_id
+    canonical: 病案号
+    aliases: [case_id, blh, 病案号, BA, patient_no]
+    severity: high
+    diff_type: 缺项
+    rule_id: 医嘱-缺项-病案号
+    pattern: "^DA\\d{10,14}$"
+
+  - subsystem: order
+    field: order_id
+    canonical: 医嘱编号
+    aliases: [order_id, yzbh, order_no, 医嘱编号]
+    severity: high
+    diff_type: 缺项
+    rule_id: 医嘱-缺项-医嘱编号
+
+  - subsystem: order
+    field: order_time
+    canonical: 医嘱时间
+    aliases: [order_time, yzsj, order_at, 医嘱时间]
+    severity: high
+    diff_type: 时间序冲突
+    rule_id: 医嘱-时间序-医嘱时间
+    pattern: "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}"
+
+  - subsystem: order
+    field: order_signature_status
+    canonical: 签字状态
+    aliases: [order_signature_status, yzqz, order_sign_status, 医嘱签字, 医嘱签字状态, 签字状态]
+    severity: high
+    diff_type: 签字缺失
+    rule_id: 医嘱-签字缺失-签字状态
+    enum: [signed, unsigned, missing]
+
+  - subsystem: order
+    field: order_items
+    canonical: 医嘱项目
+    aliases: [order_items, yzxm, items, 医嘱项目]
+    severity: mid
+    diff_type: 口径差
+    rule_id: 医嘱-口径差-医嘱项目
+
+  # ---------- 护理（emr_nursing）----------
+  - subsystem: nursing
+    field: case_id
+    canonical: 病案号
+    aliases: [case_id, blh, 病案号, BA, patient_no]
+    severity: high
+    diff_type: 缺项
+    rule_id: 护理-缺项-病案号
+    pattern: "^DA\\d{10,14}$"
+
+  - subsystem: nursing
+    field: record_time
+    canonical: 护理记录时间
+    aliases: [record_time, jlsj, record_at, 记录时间, hl_record_time, 护理记录时间]
+    severity: high
+    diff_type: 时间序冲突
+    rule_id: 护理-时间序-记录时间
+    pattern: "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}"
+
+  - subsystem: nursing
+    field: temperature_value
+    canonical: 体温值
+    aliases: [temperature_value, tw, body_temp, temperature, 体温, 体温值]
+    severity: high
+    diff_type: 缺项
+    rule_id: 护理-缺项-体温值
+    pattern: "^[34][0-9](\\.\\d)?$"
+
+  - subsystem: nursing
+    field: pulse_value
+    canonical: 生命体征逆序
+    aliases: [pulse_value, mb, pulse, 脉搏, 脉搏值, 生命体征逆序]
+    severity: high
+    diff_type: 时间序冲突
+    rule_id: 护理-时间序-生命体征逆序
+    pattern: "^[4-9][0-9]|1[0-9][0-9]|2[0-3][0-9]$"
+
+  - subsystem: nursing
+    field: nurse_signature_status
+    canonical: 签字状态
+    aliases: [nurse_signature_status, hlqz, nurse_sign_status, 护理签字, 护理签字状态, 签字状态]
+    severity: high
+    diff_type: 签字缺失
+    rule_id: 护理-签字缺失-签字状态
+    enum: [signed, unsigned, missing]
+
+  - subsystem: nursing
+    field: breath_value
+    canonical: 呼吸值
+    aliases: [breath_value, hx, breath, resp, resp_rate, 呼吸, 呼吸值]
+    severity: mid
+    diff_type: 缺项
+    rule_id: 护理-缺项-呼吸值
+    pattern: "^[0-9]|1[0-9]|2[0-9]|3[0-9]$"
+
+# -------------------------------------------------------
+# 2) 跨子系统共享 canonical（spec §2 数据血缘 / spec §4 closure_dimensions）
+#    同 canonical 在多个 subsystem 都被声明时视为强校验口径，
+#    下游核对器用同一份 rule_id 比对，避免各核对器各写一份。
+# -------------------------------------------------------
+shared_canonicals:
+  - canonical: 病案号
+    subsystems: [case_header, consent, order, nursing]
+    note: "同一就诊的 case_id 在 4 个子系统必须一致；不一致即跨子系统撞号风险"
+  - canonical: 签字状态
+    subsystems: [consent, order, nursing]
+    note: "三类签字（知情同意/医嘱/护理）的状态枚举须统一为 signed/unsigned/missing"
+
+# -------------------------------------------------------
+# 3) 院内口语映射（WebUI ConfigPanel 提示用）
+#    让"主诉" / "ICD-10" 等术语显示为信息科/医务科日常说法的口径
+# -------------------------------------------------------
+i18n_zh:
+  出院主诊断ICD10: "出院主诊断 ICD-10"
+  入院日期: "入院日期"
+  出院日期: "出院日期"
+  病案首页版本: "病案首页版本号"
+  主诉: "主诉"
+  病案号: "病案号"
+  同意书编号: "知情同意书编号"
+  知情同意签字状态: "知情同意书签字状态"
+  知情同意签字时间: "知情同意书签字时间"
+  同意书有效期: "知情同意书有效期至"
+  医嘱编号: "医嘱编号"
+  医嘱时间: "医嘱开立时间"
+  医嘱签字状态: "医嘱医师签字状态"
+  医嘱项目: "医嘱项目明细"
+  护理记录时间: "护理记录时间"
+  体温值: "体温（℃）"
+  脉搏值: "脉搏（次/分）"
+  护理签字状态: "护理记录签字状态"
+  签字状态: "签字状态"
